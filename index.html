@@ -4,634 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f8eddf">
-
 <title>Prajakta & Pratik | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-  background: #f8f0e5;
-  color: #572632;
-  font-family: 'Cormorant Garamond', serif;
-  text-align: center;
-  font-size: 19px;
-  line-height: 1.8;
-  overflow-x: hidden;
+  background:#f8efe0;
+  color:#63252d;
+  font-family:'Cormorant Garamond',serif;
+  text-align:center;
 }
 
 .hero {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 35px 20px;
-  position: relative;
-  overflow: hidden;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px 15px;
   background:
-    radial-gradient(circle at top, #fffaf0, transparent 65%),
-    linear-gradient(135deg, #f8eddf, #ead7bd);
-  animation: heroReveal 1.8s ease both;
+    linear-gradient(#3e1111aa,#3e1111aa),
+    radial-gradient(circle,#8b3c3b,#300d18);
+  color:#f8e7bd;
+  position:relative;
+  overflow:hidden;
 }
 
-.hero::before,
-.hero::after {
-  content: "✦";
-  position: absolute;
-  color: #bd9656;
-  font-size: 38px;
-  animation: sparkle 3s infinite alternate;
+.hero:before {
+  content:"";
+  position:absolute;
+  inset:15px;
+  border:2px solid #d9b76c;
+  outline:1px solid #d9b76c;
+  outline-offset:6px;
 }
 
-.hero::before {
-  top: 12%;
-  left: 12%;
+.hero-content { z-index:1; }
+
+.small {
+  letter-spacing:5px;
+  font-size:14px;
+  text-transform:uppercase;
 }
 
-.hero::after {
-  bottom: 15%;
-  right: 12%;
+.hero h1 {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(55px,12vw,100px);
+  font-weight:400;
+  margin:20px 0;
+  color:#eacb83;
 }
 
-.small-title {
-  letter-spacing: 4px;
-  font-size: 14px;
-  text-transform: uppercase;
-  font-weight: 600;
+.amp { font-family:'Cormorant Garamond'; }
+
+.hero p { font-size:20px; margin:12px; }
+
+button {
+  background:#d9b76c;
+  color:#501b21;
+  border:1px solid #f5dfa8;
+  padding:14px 35px;
+  margin-top:30px;
+  font-family:inherit;
+  font-size:18px;
+  cursor:pointer;
+  letter-spacing:2px;
 }
 
-h1 {
-  font-family: 'Great Vibes', cursive;
-  font-size: clamp(52px, 12vw, 85px);
-  font-weight: normal;
-  color: #812d3e;
-  margin: 25px 0;
-  line-height: 1.35;
-  animation: nameReveal 2s ease both;
-  text-shadow: 0 3px 15px rgba(133,46,65,.15);
+section {
+  padding:75px 20px;
+  max-width:850px;
+  margin:auto;
 }
 
-.heart {
-  color: #b58b48;
-  font-size: .7em;
+.ornament {
+  color:#b48b42;
+  font-size:35px;
+  margin-bottom:18px;
 }
 
-.hero p {
-  font-size: 21px;
-  line-height: 1.8;
+h2 {
+  font-family:'Great Vibes',cursive;
+  font-size:55px;
+  font-weight:400;
+  color:#8a3339;
+  margin-bottom:20px;
 }
 
-.gold-line {
-  width: 100px;
-  height: 2px;
-  background: #b58b48;
-  margin: 22px auto;
+p {
+  font-size:21px;
+  line-height:1.7;
 }
 
-.button {
-  border: 1px solid #a77d42;
-  padding: 13px 30px;
-  background: #772b3b;
-  color: white;
-  font-family: inherit;
-  font-size: 19px;
-  margin-top: 28px;
-  border-radius: 30px;
-  cursor: pointer;
-  box-shadow: 0 5px 15px rgba(119,43,59,.2);
-  transition: .4s ease;
-}
-
-.button:active {
-  transform: scale(.95);
-}
-
-.section {
-  padding: 75px 20px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.section h2 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 52px;
-  color: #852e41;
-  font-weight: normal;
-  margin-bottom: 18px;
-  text-shadow: 0 2px 8px rgba(133,46,65,.12);
-}
-
-.section p {
-  font-size: 20px;
-  line-height: 1.8;
+.names {
+  font-family:'Great Vibes',cursive;
+  font-size:65px;
+  color:#8b3037;
+  margin:20px;
 }
 
 .card {
-  background: #fffaf2;
-  border: 1px solid #d2b47d;
-  border-radius: 12px;
-  padding: 30px 18px;
-  margin: 22px auto;
-  box-shadow: 0 8px 25px rgba(94,53,32,.08);
-  transition: transform .5s ease, box-shadow .5s ease;
-}
-
-.card:active {
-  transform: scale(.98);
-}
-
-.card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  margin-bottom: 15px;
-  color: #852e41;
-}
-
-.card p {
-  font-size: 20px;
+  border:1px solid #c6a35e;
+  padding:35px 20px;
+  margin:20px auto;
+  background:#fffaf0;
+  max-width:650px;
+  box-shadow:0 8px 25px #69352b12;
 }
 
 .date {
-  color: #a27b3f;
-  font-size: 23px !important;
-  font-weight: 700;
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  margin:20px;
+  color:#8b3037;
 }
 
-.countdown {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-
-.count-box {
-  background: #772b3b;
-  color: white;
-  padding: 13px 10px;
-  min-width: 65px;
-  border-radius: 8px;
-}
-
-.count-box strong {
-  display: block;
-  font-size: 25px;
-  line-height: 1.5;
-}
-
-.count-box span {
-  font-size: 13px;
-}
-
-.photo-placeholder {
-  border: 1px dashed #b58b48;
-  padding: 45px 15px;
-  border-radius: 12px;
-  background: #fffaf2;
-  color: #9b784b;
-  margin-top: 20px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 1.2s ease, transform 1.2s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+.divider {
+  width:100px;
+  height:2px;
+  background:#bd9851;
+  margin:25px auto;
 }
 
 footer {
-  background: #772b3b;
-  color: #fff4e5;
-  padding: 40px 15px;
-  font-size: 19px;
+  background:#46141e;
+  color:#f4dfb0;
+  padding:55px 15px;
 }
 
-footer h2 {
-  font-family: 'Great Vibes', cursive;
-  font-size: 48px;
-  font-weight: normal;
-  margin-bottom: 12px;
+footer h2 { color:#e4c17c; }
+
+.music {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  border-radius:50%;
+  width:48px;
+  height:48px;
+  padding:0;
+  margin:0;
 }
 
-.hidden {
-  display: none;
-}
+#invitation { display:none; }
 
-/* ANIMATIONS */
-
-@keyframes sparkle {
-  from {
-    opacity: .3;
-    transform: scale(.8) rotate(0deg);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.3) rotate(45deg);
-  }
-}
-
-@keyframes heroReveal {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes nameReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(.92);
-    letter-spacing: 3px;
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    letter-spacing: 0;
-  }
-}
-
-/* FLOATING FLOWERS */
-
-.petals {
-  position: fixed;
-  top: -40px;
-  z-index: 20;
-  pointer-events: none;
-  animation: falling linear forwards;
-}
-
-@keyframes falling {
-  0% {
-    transform: translateY(-20px) rotate(0deg);
-    opacity: 0;
-  }
-  10% { opacity: .8; }
-  100% {
-    transform: translateY(110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-@media(max-width:480px) {
-  body { font-size: 18px; }
-
-  .hero h1 {
-    font-size: 55px;
-    line-height: 1.3;
-  }
-
-  .hero p {
-    font-size: 19px;
-  }
-
-  .section {
-    padding: 55px 18px;
-  }
-
-  .section h2 {
-    font-size: 46px;
-  }
-
-  .card p {
-    font-size: 19px;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
+@media(max-width:500px) {
+  .names {font-size:48px;}
+  h2 {font-size:45px;}
+  p {font-size:19px;}
 }
 </style>
 </head>
 
 <body>
 
-<!-- OPENING INVITATION -->
-
-<section class="hero" id="home">
-
-  <div class="small-title">
-    With the blessings of our families
+<!-- OPENING SCREEN -->
+<div class="hero" id="cover">
+  <div class="hero-content">
+    <div class="ornament">❧ ❦ ❧</div>
+    <p class="small">Together with our families</p>
+    <h1>Prajakta <span class="amp">&</span><br>Pratik</h1>
+    <p>Request the honour of your presence</p>
+    <p>at the celebration of their wedding</p>
+    <button onclick="openInvite()">OPEN INVITATION ✦</button>
   </div>
-
-  <div class="gold-line"></div>
-
-  <p>Together with our families</p>
-
-  <h1>Prajakta <span class="heart">&</span> Pratik</h1>
-
-  <p>
-    We invite you to celebrate<br>
-    our beautiful beginning
-  </p>
-
-  <div class="gold-line"></div>
-
-  <p>21 February 2027</p>
-
-  <button class="button" onclick="openInvitation()">
-    Open Invitation ♡
-  </button>
-
-</section>
+</div>
 
 <!-- MAIN INVITATION -->
+<div id="invitation">
 
-<div id="invitation" class="hidden">
-
-<section class="section reveal">
-  <h2>A Beautiful Beginning</h2>
-  <div class="gold-line"></div>
-
+<section>
+  <div class="ornament">❦</div>
+  <p>With the blessings of our elders</p>
+  <h2>We joyfully invite you</h2>
   <p>
-    Two hearts, two families and one beautiful journey.
-    With the blessings of our loved ones, we invite you
-    to join us on our special day.
+    Two hearts, one beautiful journey.
+    We would be delighted to have you
+    join us as we celebrate our wedding.
   </p>
-
-  <h1>Prajakta & Pratik</h1>
+  <div class="divider"></div>
 </section>
 
-<!-- COUNTDOWN -->
-
-<section class="section reveal">
-
-  <h2>Save The Date</h2>
-
+<section>
   <div class="card">
-
-    <p class="date">21 | 02 | 2027</p>
-
-    <div class="gold-line"></div>
-
-    <p>Sunday</p>
-
-    <div id="countdown" class="countdown">
-      <div class="count-box">
-        <strong>--</strong><span>Days</span>
-      </div>
-      <div class="count-box">
-        <strong>--</strong><span>Hours</span>
-      </div>
-      <div class="count-box">
-        <strong>--</strong><span>Minutes</span>
-      </div>
-      <div class="count-box">
-        <strong>--</strong><span>Seconds</span>
-      </div>
+    <p class="small">The Wedding Celebration Of</p>
+    <div class="names">
+      Prajakta
+      <br>&
+      <br>Pratik
     </div>
-
+    <div class="ornament">❧ ❦ ❧</div>
+    <p>Two souls, one destiny, forever together.</p>
   </div>
 </section>
 
-<!-- CEREMONIES -->
-
-<section class="section reveal">
-
-  <h2>Wedding Ceremonies</h2>
-
+<section>
+  <div class="ornament">✦</div>
+  <h2>Wedding Ceremony</h2>
   <div class="card">
-    <h3>Haldi Ceremony</h3>
-    <p class="date">21 February 2027</p>
-    <p>9:00 AM</p>
+    <p class="small">Save the Date</p>
+    <div class="date">Wedding Date</div>
+    <div class="divider"></div>
+    <p>Wedding Muhurat</p>
+    <p><b>Time to be announced</b></p>
   </div>
-
-  <div class="card">
-    <h3>Wedding Ceremony</h3>
-    <p class="date">21 February 2027</p>
-    <p>12:45 PM</p>
-  </div>
-
 </section>
 
-<!-- FAMILIES -->
-
-<section class="section reveal">
-
+<section>
+  <div class="ornament">❦</div>
   <h2>Our Families</h2>
-
   <div class="card">
-    <h3>Groom's Family</h3>
-    <p>Pratik</p>
-    <p>Jagdish & Jayshree</p>
+    <p><b>Bande Family</b></p>
+    <p>And</p>
+    <p><b>Bhokare Family</b></p>
+    <div class="divider"></div>
+    <p>With love, blessings and happiness</p>
   </div>
-
-  <div class="card">
-    <h3>Bride's Family</h3>
-    <p>Prajakta</p>
-    <p>Baban & Renuka</p>
-  </div>
-
 </section>
 
-<!-- PHOTO GALLERY -->
-
-<section class="section reveal">
-
-  <h2>Our Moments</h2>
-
-  <p>A beautiful collection of memories</p>
-
-  <div class="photo-placeholder">
-    Couple photographs will be added here ❤️
-  </div>
-
-</section>
-
-<!-- VENUE -->
-
-<section class="section reveal">
-
+<section>
+  <div class="ornament">✧</div>
   <h2>Wedding Venue</h2>
-
   <div class="card">
-
-    <h3>Sitaram Lawns</h3>
-
-    <p>Baramati, Maharashtra</p>
-
-    <a
-      href="https://www.google.com/maps/search/?api=1&query=Sitaram+Lawns+Baramati"
-      target="_blank"
-      rel="noopener"
-      style="color:#852e41;display:inline-block;margin-top:20px;"
-    >
-      View Location 📍
-    </a>
-
+    <p><b>Wedding Venue</b></p>
+    <p>Venue details to be announced</p>
+    <p>Address will be updated soon</p>
+    <button onclick="alert('Venue details will be added soon!')">
+      VIEW LOCATION
+    </button>
   </div>
-
 </section>
-
-<!-- FOOTER -->
 
 <footer>
-
+  <div class="ornament">❦</div>
+  <h2>With Love & Blessings</h2>
+  <p>We look forward to celebrating with you.</p>
+  <br>
   <h2>Prajakta & Pratik</h2>
-
-  With love and blessings<br>
-
-  Jagdish & Jayshree<br>
-
-  Baban & Renuka
-
-  <p style="margin-top:20px;">
-    We look forward to celebrating with you ❤️
-  </p>
-
+  <p>Forever Begins Here ♥</p>
 </footer>
 
 </div>
 
+<button class="music" onclick="toggleMusic()" id="musicBtn">♫</button>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 <script>
-
-// OPEN INVITATION
-
-function openInvitation() {
-
-  const invitation = document.getElementById("invitation");
-
-  invitation.classList.remove("hidden");
-
-  invitation.scrollIntoView({
-    behavior: "smooth"
-  });
-
-  createPetals();
+function openInvite() {
+  document.getElementById("cover").style.display="none";
+  document.getElementById("invitation").style.display="block";
+  window.scrollTo(0,0);
 }
 
-// COUNTDOWN
+let playing=false;
 
-const weddingDate = new Date(
-  "2027-02-21T12:45:00+05:30"
-).getTime();
+function toggleMusic() {
+  const music=document.getElementById("bgMusic");
 
-function updateCountdown() {
-
-  const now = Date.now();
-  const distance = weddingDate - now;
-
-  const countdown = document.getElementById("countdown");
-
-  if (distance <= 0) {
-    countdown.innerHTML = "<p>Today is the Wedding Day! ❤️</p>";
-    return;
+  if(!playing) {
+    music.play();
+    playing=true;
+    document.getElementById("musicBtn").innerHTML="❚❚";
+  } else {
+    music.pause();
+    playing=false;
+    document.getElementById("musicBtn").innerHTML="♫";
   }
-
-  const days = Math.floor(
-    distance / (1000 * 60 * 60 * 24)
-  );
-
-  const hours = Math.floor(
-    (distance % (1000 * 60 * 60 * 24)) /
-    (1000 * 60 * 60)
-  );
-
-  const minutes = Math.floor(
-    (distance % (1000 * 60 * 60)) /
-    (1000 * 60)
-  );
-
-  const seconds = Math.floor(
-    (distance % (1000 * 60)) / 1000
-  );
-
-  countdown.innerHTML = `
-    <div class="count-box">
-      <strong>${days}</strong><span>Days</span>
-    </div>
-
-    <div class="count-box">
-      <strong>${hours}</strong><span>Hours</span>
-    </div>
-
-    <div class="count-box">
-      <strong>${minutes}</strong><span>Minutes</span>
-    </div>
-
-    <div class="count-box">
-      <strong>${seconds}</strong><span>Seconds</span>
-    </div>
-  `;
 }
-
-updateCountdown();
-setInterval(updateCountdown, 1000);
-
-// SCROLL ANIMATION
-
-const observer = new IntersectionObserver(entries => {
-
-  entries.forEach(entry => {
-
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-
-  });
-
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(section => {
-  observer.observe(section);
-});
-
-// FLOWER PETAL ANIMATION
-
-function createPetals() {
-
-  const flowers = ["🌸", "🌺", "✿", "❀"];
-
-  let created = 0;
-
-  const interval = setInterval(() => {
-
-    if (created >= 18) {
-      clearInterval(interval);
-      return;
-    }
-
-    const petal = document.createElement("div");
-
-    petal.className = "petals";
-
-    petal.innerHTML =
-      flowers[Math.floor(Math.random() * flowers.length)];
-
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.fontSize = (14 + Math.random() * 15) + "px";
-    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-    document.body.appendChild(petal);
-
-    setTimeout(() => petal.remove(), 11000);
-
-    created++;
-
-  }, 350);
-
-}
-
 </script>
 
 </body>
 </html>
-
