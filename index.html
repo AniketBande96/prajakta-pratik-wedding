@@ -1,281 +1,551 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Prajakta & Pratik | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { margin:0; padding:0; box-sizing:border-box; }
 
-body {
-  background:#f8efe0;
-  color:#63252d;
-  font-family:'Cormorant Garamond',serif;
-  text-align:center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fbf6ed;
+  color: #50252b;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
+}
+
+/* OPENING SCREEN */
+
 .hero {
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:30px 15px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
   background:
-    linear-gradient(#3e1111aa,#3e1111aa),
-    radial-gradient(circle,#8b3c3b,#300d18);
-  color:#f8e7bd;
-  position:relative;
-  overflow:hidden;
+    radial-gradient(circle at center, #762f38, #300d18);
+  color: #f7e8c6;
+  position: relative;
+  overflow: hidden;
 }
 
 .hero:before {
-  content:"";
-  position:absolute;
-  inset:15px;
-  border:2px solid #d9b76c;
-  outline:1px solid #d9b76c;
-  outline-offset:6px;
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid #d7b66e;
 }
 
-.hero-content { z-index:1; }
-
-.small {
-  letter-spacing:5px;
-  font-size:14px;
-  text-transform:uppercase;
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border: 1px solid #d7b66e55;
 }
 
-.hero h1 {
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(55px,12vw,100px);
-  font-weight:400;
-  margin:20px 0;
-  color:#eacb83;
+.hero-content {
+  position: relative;
+  z-index: 2;
+  animation: appear 1.5s ease;
+  max-width: 600px;
 }
 
-.amp { font-family:'Cormorant Garamond'; }
-
-.hero p { font-size:20px; margin:12px; }
-
-button {
-  background:#d9b76c;
-  color:#501b21;
-  border:1px solid #f5dfa8;
-  padding:14px 35px;
-  margin-top:30px;
-  font-family:inherit;
-  font-size:18px;
-  cursor:pointer;
-  letter-spacing:2px;
-}
-
-section {
-  padding:75px 20px;
-  max-width:850px;
-  margin:auto;
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ornament {
-  color:#b48b42;
-  font-size:35px;
-  margin-bottom:18px;
+  color: #e3c17d;
+  font-size: 30px;
+  margin-bottom: 22px;
+}
+
+.small {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 9vw, 72px);
+  line-height: 1.3;
+  font-weight: 500;
+  color: #f2d99e;
+  margin: 25px 0;
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: 1px;
+}
+
+.open-btn {
+  margin-top: 35px;
+  padding: 15px 35px;
+  background: #dfc17f;
+  color: #451820;
+  border: none;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: #fff0c8;
+  transform: translateY(-3px);
+}
+
+/* MAIN CONTENT */
+
+#invitation {
+  display: none;
+  animation: appear 1s ease;
+}
+
+section {
+  padding: 75px 22px;
+  max-width: 850px;
+  margin: auto;
 }
 
 h2 {
-  font-family:'Great Vibes',cursive;
-  font-size:55px;
-  font-weight:400;
-  color:#8a3339;
-  margin-bottom:20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 6vw, 42px);
+  font-weight: 500;
+  color: #843b42;
+  margin-bottom: 25px;
 }
 
 p {
-  font-size:21px;
-  line-height:1.7;
-}
-
-.names {
-  font-family:'Great Vibes',cursive;
-  font-size:65px;
-  color:#8b3037;
-  margin:20px;
-}
-
-.card {
-  border:1px solid #c6a35e;
-  padding:35px 20px;
-  margin:20px auto;
-  background:#fffaf0;
-  max-width:650px;
-  box-shadow:0 8px 25px #69352b12;
-}
-
-.date {
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  margin:20px;
-  color:#8b3037;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #695153;
 }
 
 .divider {
-  width:100px;
-  height:2px;
-  background:#bd9851;
-  margin:25px auto;
+  width: 75px;
+  height: 1px;
+  background: #bd9954;
+  margin: 28px auto;
 }
+
+.gold {
+  color: #bd9954;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+/* COUPLE CARD */
+
+.card {
+  background: #fffdf8;
+  border: 1px solid #d9bd80;
+  padding: 38px 22px;
+  margin: 25px auto;
+  max-width: 600px;
+  box-shadow: 0 10px 30px rgba(67, 30, 30, .06);
+}
+
+.names {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 8vw, 60px);
+  font-weight: 500;
+  color: #873c43;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.and {
+  font-size: 23px;
+  color: #c29d58;
+}
+
+/* DATE */
+
+.date-box {
+  background: #4a1822;
+  color: #f5e3bb;
+  padding: 40px 20px;
+  margin: 25px auto;
+  max-width: 550px;
+}
+
+.date-box p {
+  color: #f5e3bb;
+}
+
+.date-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin: 18px 0;
+  color: #e6c784;
+}
+
+/* FAMILY */
+
+.family {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.family-card {
+  flex: 1 1 220px;
+  max-width: 300px;
+  padding: 30px 15px;
+  background: #fffdf8;
+  border: 1px solid #dfc998;
+}
+
+.family-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: #813942;
+  margin-bottom: 12px;
+}
+
+/* VENUE */
+
+.venue-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 28px;
+  background: #551e29;
+  color: #f5e4be;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* FOOTER */
 
 footer {
-  background:#46141e;
-  color:#f4dfb0;
-  padding:55px 15px;
+  background: #3d111c;
+  color: #f4dfb0;
+  padding: 65px 20px;
 }
 
-footer h2 { color:#e4c17c; }
+footer h2 {
+  color: #e4c581;
+}
+
+footer p {
+  color: #f4e5c7;
+}
+
+footer .names {
+  color: #e9cd91;
+  font-size: 36px;
+}
+
+/* MUSIC BUTTON */
 
 .music {
-  position:fixed;
-  bottom:20px;
-  right:20px;
-  border-radius:50%;
-  width:48px;
-  height:48px;
-  padding:0;
-  margin:0;
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid #d7b66e;
+  background: #541d29;
+  color: white;
+  font-size: 20px;
+  z-index: 10;
+  cursor: pointer;
 }
 
-#invitation { display:none; }
+@media(max-width: 500px) {
+  section {
+    padding: 60px 18px;
+  }
 
-@media(max-width:500px) {
-  .names {font-size:48px;}
-  h2 {font-size:45px;}
-  p {font-size:19px;}
+  .card {
+    padding: 30px 15px;
+  }
+
+  .family {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .family-card {
+    width: 100%;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
-<!-- OPENING SCREEN -->
+<!-- OPENING -->
+
 <div class="hero" id="cover">
+
   <div class="hero-content">
-    <div class="ornament">❧ ❦ ❧</div>
+
+    <div class="ornament">✦ ❦ ✦</div>
+
     <p class="small">Together with our families</p>
-    <h1>Prajakta <span class="amp">&</span><br>Pratik</h1>
-    <p>Request the honour of your presence</p>
-    <p>at the celebration of their wedding</p>
-    <button onclick="openInvite()">OPEN INVITATION ✦</button>
+
+    <h1>
+      Prajakta
+      <br>
+      <span class="and">&</span>
+      <br>
+      Pratik
+    </h1>
+
+    <p>Joyfully invite you to celebrate</p>
+    <p>the beginning of their forever.</p>
+
+    <button class="open-btn" onclick="openInvite()">
+      OPEN INVITATION ✦
+    </button>
+
   </div>
 </div>
 
-<!-- MAIN INVITATION -->
+<!-- INVITATION -->
+
 <div id="invitation">
 
-<section>
-  <div class="ornament">❦</div>
-  <p>With the blessings of our elders</p>
-  <h2>We joyfully invite you</h2>
-  <p>
-    Two hearts, one beautiful journey.
-    We would be delighted to have you
-    join us as we celebrate our wedding.
-  </p>
-  <div class="divider"></div>
-</section>
+  <!-- WELCOME -->
 
-<section>
-  <div class="card">
-    <p class="small">The Wedding Celebration Of</p>
-    <div class="names">
-      Prajakta
-      <br>&
-      <br>Pratik
+  <section>
+
+    <div class="gold">✦ ❦ ✦</div>
+
+    <p class="small">A Beautiful Beginning</p>
+
+    <h2>Wedding Invitation</h2>
+
+    <p>
+      With the blessings of our elders
+      and the love of our families,
+      we invite you to be a part of
+      our beautiful wedding celebration.
+    </p>
+
+    <div class="divider"></div>
+
+  </section>
+
+  <!-- COUPLE -->
+
+  <section>
+
+    <div class="card">
+
+      <p class="small">The Wedding Of</p>
+
+      <div class="names">
+        Prajakta
+        <br>
+        <span class="and">&</span>
+        <br>
+        Pratik
+      </div>
+
+      <div class="gold">❦</div>
+
+      <p>
+        Two hearts, one promise,
+        one beautiful journey forever.
+      </p>
+
     </div>
-    <div class="ornament">❧ ❦ ❧</div>
-    <p>Two souls, one destiny, forever together.</p>
-  </div>
-</section>
 
-<section>
-  <div class="ornament">✦</div>
-  <h2>Wedding Ceremony</h2>
-  <div class="card">
-    <p class="small">Save the Date</p>
-    <div class="date">Wedding Date</div>
+  </section>
+
+  <!-- DATE -->
+
+  <section>
+
+    <div class="gold">✦</div>
+
+    <h2>Save The Date</h2>
+
+    <div class="date-box">
+
+      <p class="small">Wedding Celebration</p>
+
+      <div class="date-title">
+        Wedding Date
+      </div>
+
+      <div class="divider"></div>
+
+      <p>Wedding Muhurat</p>
+
+      <p><b>Time to be announced</b></p>
+
+    </div>
+
+  </section>
+
+  <!-- FAMILY -->
+
+  <section>
+
+    <div class="gold">❦</div>
+
+    <h2>Our Families</h2>
+
+    <p>With the blessings and love of our families</p>
+
+    <div class="family">
+
+      <div class="family-card">
+        <h3>Bande Family</h3>
+        <p>With love and blessings</p>
+      </div>
+
+      <div class="family-card">
+        <h3>Bhokare Family</h3>
+        <p>With love and blessings</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- VENUE -->
+
+  <section>
+
+    <div class="gold">✧</div>
+
+    <h2>Wedding Venue</h2>
+
+    <div class="card">
+
+      <p class="small">The Celebration Takes Place At</p>
+
+      <h2>Venue Details</h2>
+
+      <p>Wedding venue address will be updated soon.</p>
+
+      <a class="venue-btn"
+         href="https://maps.google.com"
+         target="_blank">
+         VIEW LOCATION
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="gold">❦</div>
+
+    <h2>With Love & Blessings</h2>
+
+    <p>
+      Your presence will make
+      our celebration even more special.
+    </p>
+
+    <div class="names">
+      Prajakta & Pratik
+    </div>
+
+    <p>Forever Begins Here ♥</p>
+
     <div class="divider"></div>
-    <p>Wedding Muhurat</p>
-    <p><b>Time to be announced</b></p>
-  </div>
-</section>
 
-<section>
-  <div class="ornament">❦</div>
-  <h2>Our Families</h2>
-  <div class="card">
-    <p><b>Bande Family</b></p>
-    <p>And</p>
-    <p><b>Bhokare Family</b></p>
-    <div class="divider"></div>
-    <p>With love, blessings and happiness</p>
-  </div>
-</section>
+    <p class="small">
+      Bande & Bhokare Family
+    </p>
 
-<section>
-  <div class="ornament">✧</div>
-  <h2>Wedding Venue</h2>
-  <div class="card">
-    <p><b>Wedding Venue</b></p>
-    <p>Venue details to be announced</p>
-    <p>Address will be updated soon</p>
-    <button onclick="alert('Venue details will be added soon!')">
-      VIEW LOCATION
-    </button>
-  </div>
-</section>
-
-<footer>
-  <div class="ornament">❦</div>
-  <h2>With Love & Blessings</h2>
-  <p>We look forward to celebrating with you.</p>
-  <br>
-  <h2>Prajakta & Pratik</h2>
-  <p>Forever Begins Here ♥</p>
-</footer>
+  </footer>
 
 </div>
 
-<button class="music" onclick="toggleMusic()" id="musicBtn">♫</button>
+<!-- MUSIC -->
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  ♫
+</button>
 
 <audio id="bgMusic" loop>
   <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
+
 function openInvite() {
-  document.getElementById("cover").style.display="none";
-  document.getElementById("invitation").style.display="block";
-  window.scrollTo(0,0);
+
+  document.getElementById("cover").style.display = "none";
+
+  document.getElementById("invitation").style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
 
-let playing=false;
+let playing = false;
 
 function toggleMusic() {
-  const music=document.getElementById("bgMusic");
 
-  if(!playing) {
-    music.play();
-    playing=true;
-    document.getElementById("musicBtn").innerHTML="❚❚";
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  if (!playing) {
+
+    music.play().then(() => {
+      playing = true;
+      btn.innerHTML = "Ⅱ";
+    }).catch(() => {
+      alert("Please add music.mp3 to your repository.");
+    });
+
   } else {
+
     music.pause();
-    playing=false;
-    document.getElementById("musicBtn").innerHTML="♫";
+    playing = false;
+    btn.innerHTML = "♫";
+
   }
+
 }
+
 </script>
 
 </body>
