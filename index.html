@@ -4,9 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prajakta ❤️ Pratik | Wedding Invitation</title>
+<meta name="theme-color" content="#f8eddf">
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display&display=swap" rel="stylesheet">
+<title>Prajakta & Pratik | Wedding Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -15,25 +17,33 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: #f8f0e5;
-  color: #5b2630;
+  color: #572632;
   font-family: 'Cormorant Garamond', serif;
   text-align: center;
+  font-size: 19px;
+  line-height: 1.8;
+  overflow-x: hidden;
 }
 
 .hero {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 35px 20px;
-  background:
-    radial-gradient(circle at top, #fff9ed, transparent 60%),
-    linear-gradient(135deg, #f8eddf, #ead7bd);
   position: relative;
   overflow: hidden;
+  background:
+    radial-gradient(circle at top, #fffaf0, transparent 65%),
+    linear-gradient(135deg, #f8eddf, #ead7bd);
+  animation: heroReveal 1.8s ease both;
 }
 
 .hero::before,
@@ -41,7 +51,7 @@ body {
   content: "✦";
   position: absolute;
   color: #bd9656;
-  font-size: 35px;
+  font-size: 38px;
   animation: sparkle 3s infinite alternate;
 }
 
@@ -55,34 +65,31 @@ body {
   right: 12%;
 }
 
-@keyframes sparkle {
-  from { opacity: .3; transform: scale(.8); }
-  to { opacity: 1; transform: scale(1.3); }
-}
-
 .small-title {
-  letter-spacing: 5px;
-  font-size: 13px;
+  letter-spacing: 4px;
+  font-size: 14px;
   text-transform: uppercase;
-  animation: fadeIn 2s ease;
+  font-weight: 600;
 }
 
 h1 {
   font-family: 'Great Vibes', cursive;
-  font-size: clamp(48px, 12vw, 85px);
+  font-size: clamp(52px, 12vw, 85px);
   font-weight: normal;
   color: #812d3e;
   margin: 25px 0;
-  animation: rise 2s ease;
+  line-height: 1.35;
+  animation: nameReveal 2s ease both;
+  text-shadow: 0 3px 15px rgba(133,46,65,.15);
 }
 
 .heart {
   color: #b58b48;
-  font-size: 30px;
+  font-size: .7em;
 }
 
 .hero p {
-  font-size: 20px;
+  font-size: 21px;
   line-height: 1.8;
 }
 
@@ -95,14 +102,20 @@ h1 {
 
 .button {
   border: 1px solid #a77d42;
-  padding: 13px 28px;
+  padding: 13px 30px;
   background: #772b3b;
   color: white;
   font-family: inherit;
-  font-size: 17px;
+  font-size: 19px;
   margin-top: 28px;
   border-radius: 30px;
   cursor: pointer;
+  box-shadow: 0 5px 15px rgba(119,43,59,.2);
+  transition: .4s ease;
+}
+
+.button:active {
+  transform: scale(.95);
 }
 
 .section {
@@ -113,10 +126,11 @@ h1 {
 
 .section h2 {
   font-family: 'Great Vibes', cursive;
-  font-size: 48px;
+  font-size: 52px;
   color: #852e41;
   font-weight: normal;
   margin-bottom: 18px;
+  text-shadow: 0 2px 8px rgba(133,46,65,.12);
 }
 
 .section p {
@@ -130,7 +144,12 @@ h1 {
   border-radius: 12px;
   padding: 30px 18px;
   margin: 22px auto;
-  box-shadow: 0 8px 25px rgba(94, 53, 32, .08);
+  box-shadow: 0 8px 25px rgba(94,53,32,.08);
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.card:active {
+  transform: scale(.98);
 }
 
 .card h3 {
@@ -141,19 +160,19 @@ h1 {
 }
 
 .card p {
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .date {
   color: #a27b3f;
   font-size: 23px !important;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
   margin-top: 25px;
 }
@@ -161,7 +180,7 @@ h1 {
 .count-box {
   background: #772b3b;
   color: white;
-  padding: 15px 12px;
+  padding: 13px 10px;
   min-width: 65px;
   border-radius: 8px;
 }
@@ -169,10 +188,11 @@ h1 {
 .count-box strong {
   display: block;
   font-size: 25px;
+  line-height: 1.5;
 }
 
 .count-box span {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .photo-placeholder {
@@ -184,16 +204,27 @@ h1 {
   margin-top: 20px;
 }
 
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 footer {
   background: #772b3b;
   color: #fff4e5;
   padding: 40px 15px;
-  font-size: 18px;
+  font-size: 19px;
 }
 
 footer h2 {
   font-family: 'Great Vibes', cursive;
-  font-size: 42px;
+  font-size: 48px;
   font-weight: normal;
   margin-bottom: 12px;
 }
@@ -202,44 +233,114 @@ footer h2 {
   display: none;
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(35px); }
-  to { opacity: 1; transform: translateY(0); }
+/* ANIMATIONS */
+
+@keyframes sparkle {
+  from {
+    opacity: .3;
+    transform: scale(.8) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3) rotate(45deg);
+  }
 }
 
-@keyframes fadeIn {
+@keyframes heroReveal {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(25px);
-  transition: all 1s ease;
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.92);
+    letter-spacing: 3px;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0;
+  }
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* FLOATING FLOWERS */
+
+.petals {
+  position: fixed;
+  top: -40px;
+  z-index: 20;
+  pointer-events: none;
+  animation: falling linear forwards;
+}
+
+@keyframes falling {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: .8; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 @media(max-width:480px) {
-  .section { padding: 55px 18px; }
+  body { font-size: 18px; }
+
+  .hero h1 {
+    font-size: 55px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 19px;
+  }
+
+  .section {
+    padding: 55px 18px;
+  }
+
+  .section h2 {
+    font-size: 46px;
+  }
+
+  .card p {
+    font-size: 19px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- OPENING INVITATION -->
+
 <section class="hero" id="home">
-  <div class="small-title">With the blessings of our families</div>
+
+  <div class="small-title">
+    With the blessings of our families
+  </div>
+
   <div class="gold-line"></div>
 
   <p>Together with our families</p>
 
   <h1>Prajakta <span class="heart">&</span> Pratik</h1>
 
-  <p>We invite you to celebrate<br>our beautiful beginning</p>
+  <p>
+    We invite you to celebrate<br>
+    our beautiful beginning
+  </p>
 
   <div class="gold-line"></div>
 
@@ -248,37 +349,62 @@ footer h2 {
   <button class="button" onclick="openInvitation()">
     Open Invitation ♡
   </button>
+
 </section>
+
+<!-- MAIN INVITATION -->
 
 <div id="invitation" class="hidden">
 
 <section class="section reveal">
   <h2>A Beautiful Beginning</h2>
   <div class="gold-line"></div>
+
   <p>
     Two hearts, two families and one beautiful journey.
     With the blessings of our loved ones, we invite you
     to join us on our special day.
   </p>
+
   <h1>Prajakta & Pratik</h1>
 </section>
 
+<!-- COUNTDOWN -->
+
 <section class="section reveal">
+
   <h2>Save The Date</h2>
+
   <div class="card">
+
     <p class="date">21 | 02 | 2027</p>
+
     <div class="gold-line"></div>
+
     <p>Sunday</p>
+
     <div id="countdown" class="countdown">
-      <div class="count-box"><strong>--</strong><span>Days</span></div>
-      <div class="count-box"><strong>--</strong><span>Hours</span></div>
-      <div class="count-box"><strong>--</strong><span>Minutes</span></div>
-      <div class="count-box"><strong>--</strong><span>Seconds</span></div>
+      <div class="count-box">
+        <strong>--</strong><span>Days</span>
+      </div>
+      <div class="count-box">
+        <strong>--</strong><span>Hours</span>
+      </div>
+      <div class="count-box">
+        <strong>--</strong><span>Minutes</span>
+      </div>
+      <div class="count-box">
+        <strong>--</strong><span>Seconds</span>
+      </div>
     </div>
+
   </div>
 </section>
 
+<!-- CEREMONIES -->
+
 <section class="section reveal">
+
   <h2>Wedding Ceremonies</h2>
 
   <div class="card">
@@ -292,9 +418,13 @@ footer h2 {
     <p class="date">21 February 2027</p>
     <p>12:45 PM</p>
   </div>
+
 </section>
 
+<!-- FAMILIES -->
+
 <section class="section reveal">
+
   <h2>Our Families</h2>
 
   <div class="card">
@@ -308,86 +438,198 @@ footer h2 {
     <p>Prajakta</p>
     <p>Baban & Renuka</p>
   </div>
+
 </section>
 
+<!-- PHOTO GALLERY -->
+
 <section class="section reveal">
+
   <h2>Our Moments</h2>
+
   <p>A beautiful collection of memories</p>
+
   <div class="photo-placeholder">
     Couple photographs will be added here ❤️
   </div>
+
 </section>
+
+<!-- VENUE -->
 
 <section class="section reveal">
+
   <h2>Wedding Venue</h2>
+
   <div class="card">
+
     <h3>Sitaram Lawns</h3>
+
     <p>Baramati, Maharashtra</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=Sitaram+Lawns+Baramati"
-       target="_blank"
-       style="color:#852e41;display:inline-block;margin-top:20px;">
-       View Location 📍
+
+    <a
+      href="https://www.google.com/maps/search/?api=1&query=Sitaram+Lawns+Baramati"
+      target="_blank"
+      rel="noopener"
+      style="color:#852e41;display:inline-block;margin-top:20px;"
+    >
+      View Location 📍
     </a>
+
   </div>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
+
   <h2>Prajakta & Pratik</h2>
+
   With love and blessings<br>
+
   Jagdish & Jayshree<br>
+
   Baban & Renuka
-  <p style="margin-top:20px;">We look forward to celebrating with you ❤️</p>
+
+  <p style="margin-top:20px;">
+    We look forward to celebrating with you ❤️
+  </p>
+
 </footer>
 
 </div>
 
 <script>
+
+// OPEN INVITATION
+
 function openInvitation() {
-  document.getElementById("invitation").classList.remove("hidden");
-  document.getElementById("invitation").scrollIntoView({
+
+  const invitation = document.getElementById("invitation");
+
+  invitation.classList.remove("hidden");
+
+  invitation.scrollIntoView({
     behavior: "smooth"
   });
+
+  createPetals();
 }
 
-const weddingDate = new Date("2027-02-21T12:45:00+05:30").getTime();
+// COUNTDOWN
+
+const weddingDate = new Date(
+  "2027-02-21T12:45:00+05:30"
+).getTime();
 
 function updateCountdown() {
-  const now = new Date().getTime();
+
+  const now = Date.now();
   const distance = weddingDate - now;
 
+  const countdown = document.getElementById("countdown");
+
   if (distance <= 0) {
-    document.getElementById("countdown").innerHTML =
-      "<p>Today is the Wedding Day! ❤️</p>";
+    countdown.innerHTML = "<p>Today is the Wedding Day! ❤️</p>";
     return;
   }
 
-  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+  const days = Math.floor(
+    distance / (1000 * 60 * 60 * 24)
+  );
 
-  document.getElementById("countdown").innerHTML = `
-    <div class="count-box"><strong>${days}</strong><span>Days</span></div>
-    <div class="count-box"><strong>${hours}</strong><span>Hours</span></div>
-    <div class="count-box"><strong>${minutes}</strong><span>Minutes</span></div>
-    <div class="count-box"><strong>${seconds}</strong><span>Seconds</span></div>
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24)) /
+    (1000 * 60 * 60)
+  );
+
+  const minutes = Math.floor(
+    (distance % (1000 * 60 * 60)) /
+    (1000 * 60)
+  );
+
+  const seconds = Math.floor(
+    (distance % (1000 * 60)) / 1000
+  );
+
+  countdown.innerHTML = `
+    <div class="count-box">
+      <strong>${days}</strong><span>Days</span>
+    </div>
+
+    <div class="count-box">
+      <strong>${hours}</strong><span>Hours</span>
+    </div>
+
+    <div class="count-box">
+      <strong>${minutes}</strong><span>Minutes</span>
+    </div>
+
+    <div class="count-box">
+      <strong>${seconds}</strong><span>Seconds</span>
+    </div>
   `;
 }
 
-setInterval(updateCountdown, 1000);
 updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// SCROLL ANIMATION
 
 const observer = new IntersectionObserver(entries => {
+
   entries.forEach(entry => {
+
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
     }
+
   });
-}, { threshold: 0.1 });
+
+}, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(section => {
   observer.observe(section);
 });
+
+// FLOWER PETAL ANIMATION
+
+function createPetals() {
+
+  const flowers = ["🌸", "🌺", "✿", "❀"];
+
+  let created = 0;
+
+  const interval = setInterval(() => {
+
+    if (created >= 18) {
+      clearInterval(interval);
+      return;
+    }
+
+    const petal = document.createElement("div");
+
+    petal.className = "petals";
+
+    petal.innerHTML =
+      flowers[Math.floor(Math.random() * flowers.length)];
+
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.fontSize = (14 + Math.random() * 15) + "px";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 11000);
+
+    created++;
+
+  }, 350);
+
+}
+
 </script>
 
 </body>
